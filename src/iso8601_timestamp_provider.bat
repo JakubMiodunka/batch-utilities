@@ -65,7 +65,8 @@ echo USAGE:
 echo     iso8601_timestamp_provider.bat [OPTION]
 echo.
 echo DESCRIPTION:
-echo     Generates timestamp of a current moment formatted accordingly to ISO 8601 and prints int to std-out.
+echo     Generates timestamp of a current moment formatted accordingly to ISO 8601 and prints it to std-out.
+echo     Relies on the 'wmic' command - make sure it is available in the environment.
 echo.
 echo OPTIONS:
 echo     -d, --date
