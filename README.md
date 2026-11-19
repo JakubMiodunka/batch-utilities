@@ -14,6 +14,7 @@ Repository contains various of commonly needed functionalities implemented as Ba
 * */src/iso8601_timestamp_provider.bat* - Generates timestamp of a current moment formatted accordingly to
 [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) standard. Provides many formatting options to fit within various use cases.
 * */src/logger.bat* - Basic CLI-based logger. Generates log messages in standardized, well defined format.
+* */src/git_archive.bat* - Archives Git repositories. Intended for automating backups of a large number of repositories at once.
 
 ## Used Tools
 
