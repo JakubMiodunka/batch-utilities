@@ -1,7 +1,7 @@
 @echo off
 
 rem Defining constants.
-set "VERSION=1"
+set "VERSION=2"
 set "TEMPORARY_GIT_DIRECTORY_PATH=.\git-archive-tmp.git"
 
 rem Script entry point.
@@ -13,7 +13,7 @@ rem Defining subroutines.
 setlocal
 
 echo USAGE:
-echo     git_archive.bat
+echo     %~nx0 [OPTION]
 echo.
 echo DESCRIPTION:
 echo     Automation tool for Git repositories archivisation.
@@ -184,7 +184,7 @@ endlocal
 goto :eof
 
 :main
-setlocal
+setlocal EnableDelayedExpansion
 
 set "ARG1=%~1"
 
@@ -194,7 +194,7 @@ if "%ARG1%" == "-v"        (echo Version: %VERSION% & endlocal & goto :eof)
 if "%ARG1%" == "--version" (echo Version: %VERSION% & endlocal & goto :eof)
 if not "%ARG1%" == ""      (call :print_help_prompt & endlocal & goto :eof)
 
-call :exit_if_git_not_installed
+call :exit_if_git_not_installed || (endlocal & exit /b !errorlevel!)
 
 rem Define repositories to archive and their destinations below:
 rem   - Clone as mirror (.git): call :prepare_git_directory "<REPOSITORY_URL>" "<PATH_TO_GIT_DIRECTORY>" || (endlocal & exit /b !errorlevel!)
